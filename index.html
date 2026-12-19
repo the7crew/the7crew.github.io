@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06283d">
+<title>The Seven Crew — Griechenland 2027</title>
+<link rel="preconnect" href="https://unpkg.com">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--navy:#062d50;--blue:#075a9c;--sea:#168aad;--aqua:#b9e6e9;--sand:#f7f5ee;--ink:#16313b;--muted:#60757b;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:absolute;z-index:5;top:0;left:0;right:0;color:white}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.14em}.brand span{color:#9fe2e6}.nav a{text-decoration:none;margin-left:24px;font-size:.92rem}
+.hero{min-height:660px;color:white;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(3,28,44,.88),rgba(3,28,44,.38)),linear-gradient(0deg,rgba(3,28,44,.38),transparent 55%),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:100px;background:linear-gradient(transparent,var(--sand))}
+.hero-content{position:relative;z-index:1;padding:125px 0 100px;max-width:760px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.76rem;font-weight:800;color:#a8e5e8}.hero h1{font-family:Georgia,serif;font-size:clamp(3.2rem,8vw,6.6rem);line-height:.98;font-weight:500;margin:18px 0}.hero p{font-size:1.15rem;max-width:600px;color:#e3f0f1}.pill{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:99px;padding:8px 14px;margin:12px 8px 0 0;font-size:.88rem;background:rgba(255,255,255,.1);backdrop-filter:blur(8px)}
+section{padding:76px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.kicker{color:var(--sea);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.section-head h2{font:500 clamp(2rem,4vw,3.3rem)/1.08 Georgia,serif;margin:8px 0 0;color:var(--navy)}.section-head p{max-width:460px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border-radius:20px;padding:24px;box-shadow:0 12px 35px rgba(6,40,61,.06)}.card .icon{font-size:1.55rem}.card h3{margin:12px 0 4px;color:var(--navy)}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.boat-photo{margin:24px 0 28px;background:#fff;padding:10px;border-radius:20px;box-shadow:0 12px 35px rgba(6,40,61,.08)}.boat-photo img{display:block;width:100%;max-height:520px;object-fit:cover;object-position:center 55%;border-radius:14px}.boat-photo .map-note{padding:0 8px 4px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}.stat{padding:18px;border-left:3px solid var(--sea);background:#fff;border-radius:0 12px 12px 0}.stat strong{display:block;font:500 1.8rem Georgia,serif;color:var(--navy)}.stat span{font-size:.83rem;color:var(--muted)}
+.map-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:24px;align-items:stretch}#map{height:440px;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px rgba(6,40,61,.1);background:#d7e9e9}.map-note{font-size:.78rem;color:var(--muted);margin:10px 2px}.route-list{display:flex;flex-direction:column;gap:12px}.stop{background:#fff;padding:18px;border-radius:14px;display:flex;gap:14px;align-items:flex-start}.num{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-weight:700}.stop h3{margin:0 0 3px;font-size:1rem}.stop p{margin:0;color:var(--muted);font-size:.88rem}
+.crew{background:var(--navy);color:white}.crew .section-head h2{color:white}.crew .section-head p{color:#bdd0d6}.people{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.person{background:#0b3b53;border:1px solid rgba(255,255,255,.1);padding:22px;border-radius:16px}.person .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#b9e6e9;color:var(--navy);font-weight:800;margin-bottom:14px}.person h3{margin:0;font-size:1.05rem}.person p{margin:3px 0 0;color:#b9cdd3;font-size:.85rem}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:22px}.panel{background:white;border-radius:20px;padding:26px}.panel h3{font:500 1.65rem Georgia,serif;color:var(--navy);margin:0 0 16px}.line{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #e8eceb;font-size:.93rem}.line:last-child{border:0}.line span:last-child{text-align:right;font-weight:650}.total{font-weight:800;color:var(--navy);font-size:1.05rem}.note{font-size:.83rem;color:var(--muted);margin:14px 0 0}
+.cta{background:linear-gradient(120deg,#0b4961,#168aad);color:white;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:24px}.cta h2{font:500 2rem Georgia,serif;margin:0 0 6px}.cta p{margin:0;color:#d9f0f1}.button{background:white;color:var(--navy);text-decoration:none;font-weight:800;border-radius:99px;padding:13px 20px;white-space:nowrap}
+footer{padding:28px 0;background:#041e2e;color:#b6cbd1;font-size:.82rem}.foot{display:flex;justify-content:space-between;gap:20px}
+@media(max-width:760px){.nav a:not(:last-child){display:none}.hero{min-height:610px}.hero-content{padding-top:110px}.section-head{display:block}.section-head p{margin-top:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.map-layout,.details{grid-template-columns:1fr}.people{grid-template-columns:repeat(2,1fr)}#map{height:350px}.cta{display:block}.button{display:inline-block;margin-top:20px}.foot{display:block}.foot span{display:block;margin-top:8px}}
+@media(max-width:420px){.people{grid-template-columns:1fr 1fr}.person{padding:16px}.wrap{width:min(100% - 28px,1120px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">THE <span>SEVEN CREW</span></div><nav><a href="#reise">Die Reise</a><a href="#crew">Crew</a><a href="#boot">Das Boot</a><a href="#fakten">Eckdaten</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="hero-content">
+<div class="eyebrow">Familien-Segeltörn · Griechenland · Sommer 2027</div>
+<h1>The Seven Crew.<br>Griechenland.<br>2027.</h1>
+<p>Sieben Tage auf der Ägäis – an Bord der <strong>Lagoon 46</strong> ab Athen. Sieben Crewmitglieder, ein Katamaran und eine Woche voller Inseln, Buchten und Sommer.</p>
+<div class="pill">07.–14. August 2027</div><div class="pill">Alimos Marina · Athen</div><div class="pill">7 Crewmitglieder + Skipper</div>
+</div></div></section>
+
+<section id="reise"><div class="wrap">
+<div class="section-head"><div><div class="kicker">Kurs auf Sommer</div><h2>Unser Revier: der Saronische Golf</h2></div><p>Geplant ist ein Familientörn ab Alimos mit möglichen Stopps auf Poros, Hydra und Spetses. Die genaue Route hängt von Wetter, Seegang und Entscheidungen des Skippers ab.</p></div>
+<div class="map-layout"><div><div id="map" aria-label="Karte mit möglichen Stationen des Segeltörns"></div><p class="map-note">Orientierungskarte mit möglichen Stationen. Die Linie ist schematisch und keine Navigations- oder Routenplanung.</p></div>
+<div class="route-list">
+<div class="stop"><div class="num">1</div><div><h3>Alimos Marina · Athen</h3><p>Start und Ziel unseres Törns. Einschiffung am 7. August ab 17:00 Uhr.</p></div></div>
+<div class="stop"><div class="num">2</div><div><h3>Poros</h3><p>Eine mögliche Station für Hafenflair, Tavernen und Badepausen.</p></div></div>
+<div class="stop"><div class="num">3</div><div><h3>Hydra</h3><p>Ein möglicher Zwischenstopp in einer der charakteristischen Inselbuchten.</p></div></div>
+<div class="stop"><div class="num">4</div><div><h3>Spetses</h3><p>Als weiterer möglicher Inselstopp – abhängig von den Bedingungen.</p></div></div>
+</div></div></div></section>
+
+<section class="crew" id="crew"><div class="wrap"><div class="section-head"><div><div class="kicker">The Seven Crew</div><h2>Sieben Crewmitglieder. Ein gemeinsames Abenteuer.</h2></div><p>Unsere Crew für den Griechenland-Törn – mit Skipper an Bord.</p></div>
+<div class="people">
+<div class="person"><div class="avatar">HH</div><h3>Harald</h3><p>Cousin · Crew</p></div>
+<div class="person"><div class="avatar">M</div><h3>Manuela</h3><p>Haralds Frau · Crew</p></div>
+<div class="person"><div class="avatar">M</div><h3>Martina</h3><p>Crew</p></div>
+<div class="person"><div class="avatar">Du</div><h3>Du</h3><p>Crew</p></div>
+<div class="person"><div class="avatar">M</div><h3>Mario</h3><p>Crew</p></div>
+<div class="person"><div class="avatar">D</div><h3>Denise</h3><p>Crew</p></div>
+<div class="person"><div class="avatar">F</div><h3>Fabian</h3><p>Jüngstes Crewmitglied</p></div>
+<div class="person"><div class="avatar">SK</div><h3>Unser Skipper</h3><p>Professionelle Unterstützung an Bord</p></div>
+</div></div></section>
+
+<section id="boot"><div class="wrap"><div class="section-head"><div><div class="kicker">Unser Zuhause auf See</div><h2>Lagoon 46</h2></div><p>Ein moderner Segelkatamaran für unser Griechenland-Abenteuer. Hier steht ausschließlich der Bootstyp im Mittelpunkt.</p></div>
+<div class="boat-photo">
+<img src="https://admin.catamarans-lagoon.com/sites/default/files/2023-06/Lagoon46_NCZ3586_web%20%284%29.jpg" alt="Lagoon 46 Segelkatamaran unter Segeln" loading="lazy">
+<p class="map-note">Foto: Lagoon – offizielle Modellabbildung. Das Bild zeigt den Bootstyp Lagoon 46, nicht zwingend das konkret gecharterte Exemplar.</p>
+</div>
+<div class="grid">
+<div class="card"><div class="icon">⛵</div><h3>Lagoon 46</h3><p>Segelkatamaran · Modellbezeichnung</p></div>
+<div class="card"><div class="icon">🌊</div><h3>Unterwegs in der Ägäis</h3><p>Unser schwimmendes Zuhause für eine Woche Griechenland.</p></div>
+<div class="card"><div class="icon">☀️</div><h3>Sommer auf dem Wasser</h3><p>Inseln entdecken, ankern, baden und gemeinsam Zeit genießen.</p></div>
+</div></div></section>
+
+<section id="fakten"><div class="wrap"><div class="section-head"><div><div class="kicker">Die wichtigsten Informationen</div><h2>Unser Segeltörn</h2></div><p>Die Homepage konzentriert sich auf unsere Crew, das Revier und den Bootstyp Lagoon 46.</p></div>
+<div class="details"><div class="panel"><h3>Reisedaten</h3>
+<div class="line"><span>Zeitraum</span><span>07.–14. August 2027</span></div>
+<div class="line"><span>Startpunkt</span><span>Alimos Marina · Athen</span></div>
+<div class="line"><span>Revier</span><span>Saronischer Golf</span></div>
+</div>
+<div class="panel"><h3>Mögliche Inselstopps</h3>
+<div class="line"><span>Poros</span><span>Griechenland</span></div>
+<div class="line"><span>Hydra</span><span>Griechenland</span></div>
+<div class="line"><span>Spetses</span><span>Griechenland</span></div>
+<p class="note">Die Route ist unverbindlich und wird je nach Wetter, Seegang und Entscheidung des Skippers angepasst.</p>
+</div></div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>Griechenland wartet auf uns.</h2><p>07. bis 14. August 2027 · Lagoon 46 · Unsere Crew auf See.</p></div><a class="button" href="#reise">Route ansehen</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><strong>THE SEVEN CREW · GREECE 2027</strong><span>Private Reise-Homepage · Angaben gemäß Buchungsbestätigung</span></div></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map('map',{scrollWheelZoom:false}).setView([37.53,23.42],8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap'}).addTo(map);
+const stops=[
+ {name:'Alimos Marina · Athen',coords:[37.908,23.707]},
+ {name:'Poros',coords:[37.499,23.453]},
+ {name:'Hydra',coords:[37.349,23.466]},
+ {name:'Spetses',coords:[37.263,23.157]}
+];
+stops.forEach((s,i)=>L.marker(s.coords).addTo(map).bindPopup('<strong>'+s.name+'</strong><br>Möglicher Stopp '+(i+1)));
+L.polyline(stops.map(s=>s.coords),{color:'#e56b52',weight:4,dashArray:'8 9'}).addTo(map);
+map.fitBounds(L.latLngBounds(stops.map(s=>s.coords)).pad(.18));
+</script>
+</body></html>
